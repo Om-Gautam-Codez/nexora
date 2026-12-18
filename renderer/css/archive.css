@@ -1,0 +1,245 @@
+﻿.archive-status-card {
+  margin-bottom: 18px;
+}
+
+.archive-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.archive-password-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.archive-categories-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.archive-cat-btn {
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.archive-cat-btn:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.archive-cat-btn.active {
+  background: var(--active-nav-bg);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.archive-cat-count {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.archive-cat-btn.active .archive-cat-count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.archive-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.archive-category-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.archive-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.archive-list {
+  max-height: 50vh;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+
+.archive-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.archive-item:last-child {
+  border-bottom: none;
+}
+
+.archive-item:hover {
+  background: var(--hover-bg);
+}
+
+.archive-item-icon {
+  font-size: 18px;
+  width: 26px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.archive-lock-badge {
+  font-size: 15px;
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.archive-item-main {
+  flex: 1;
+  min-width: 160px;
+}
+
+.archive-item-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.archive-item-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.archive-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.archive-empty {
+  text-align: center;
+  padding: 32px 18px;
+  font-size: 14px;
+  color: var(--text-muted);
+  background: var(--bg-surface-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  line-height: 1.5;
+}
+
+.archive-modal-error {
+  display: none;
+  background: var(--danger-soft);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--danger);
+  padding: 9px 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+
+.archive-modal-error.show {
+  display: block;
+}
+
+.archive-modal-success {
+  display: none;
+  background: rgba(5, 150, 105, 0.12);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  color: var(--success);
+  padding: 9px 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+
+.archive-modal-success.show {
+  display: block;
+}
+
+.archive-pw-rules {
+  list-style: none;
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--bg-surface-2);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.archive-pw-rules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 2.5px 0;
+}
+
+.archive-pw-rules li.pass {
+  color: var(--success);
+}
+
+.archive-pw-rule-icon {
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--bg-surface-3);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.archive-pw-rules li.pass .archive-pw-rule-icon {
+  background: rgba(5, 150, 105, 0.15);
+  color: var(--success);
+}
+
+@media (max-width: 720px) {
+  .archive-list {
+    max-height: 44vh;
+  }
+
+  .archive-toolbar {
+    width: 100%;
+  }
+
+  .archive-toolbar .portal-search-input {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA - Authentication</title>
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-logo">&#9672; NEXORA</div>
+      <div class="brand-sub">Upload. Organize. Discover. Download.</div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" id="tab-login" class="tab-btn active">Log In</button>
+      <button type="button" id="tab-signup" class="tab-btn">Sign In (Register)</button>
+    </div>
+
+    <div id="panel-login" class="form-panel active">
+      <div id="login-autofill-note" class="autofill-note"></div>
+      <div id="login-error" class="error-box"></div>
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="login-name">Name</label>
+          <input id="login-name" type="text" list="saved-names" placeholder="Your account name" />
+          <datalist id="saved-names"></datalist>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" type="password" placeholder="Enter your password" />
+            <button type="button" class="eye-btn" data-target="login-password" title="Show password">&#128065;</button>
+          </div>
+        </div>
+        <label class="remember-row">
+          <input type="checkbox" id="login-remember" checked />
+          <span>Remember password (save for autofill)</span>
+        </label>
+        <button type="submit" id="login-submit" class="submit-btn">Log In</button>
+      </form>
+    </div>
+
+    <div id="panel-signup" class="form-panel">
+      <div id="signup-error" class="error-box"></div>
+      <form id="signup-form" autocomplete="off">
+        <div class="field">
+          <label for="signup-name">Name</label>
+          <input id="signup-name" type="text" placeholder="Choose a unique account name" />
+        </div>
+
+        <div class="field">
+          <label for="signup-phone">Phone Number</label>
+          <div class="phone-row">
+            <div class="phone-prefix">+91</div>
+            <input id="signup-phone" type="text" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="signup-email">Email ID</label>
+          <input id="signup-email" type="email" placeholder="you@example.com" />
+        </div>
+
+        <div class="field">
+          <label for="signup-password">Set Password</label>
+          <div class="password-wrap">
+            <input id="signup-password" type="password" placeholder="Create a strong password" />
+            <button type="button" class="eye-btn" data-target="signup-password" title="Show password">&#128065;</button>
+          </div>
+          <ul class="rules" id="password-rules">
+            <li data-rule="length"><span class="rule-icon">&#10003;</span> Minimum 8 characters</li>
+            <li data-rule="upper"><span class="rule-icon">&#10003;</span> At least 1 uppercase letter (A-Z)</li>
+            <li data-rule="lower"><span class="rule-icon">&#10003;</span> At least 1 lowercase letter (a-z)</li>
+            <li data-rule="number"><span class="rule-icon">&#10003;</span> At least 1 number (0-9)</li>
+            <li data-rule="special"><span class="rule-icon">&#10003;</span> At least 1 special character (!@#$...)</li>
+          </ul>
+        </div>
+
+        <div class="field">
+          <label for="signup-recovery">Recovery Phrase</label>
+          <input id="signup-recovery" type="text" placeholder="e.g. my secret phrase 99" />
+          <div class="helper-text">
+            This phrase will be used later if you forget your password. Remember it carefully. It must contain at least 2 words.
+          </div>
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" id="signup-remember" checked />
+          <span>Save password for autofill</span>
+        </label>
+
+        <button type="submit" id="signup-submit" class="submit-btn">Create Account</button>
+      </form>
+    </div>
+
+    <div class="footer-note">Local-first desktop account system</div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
+

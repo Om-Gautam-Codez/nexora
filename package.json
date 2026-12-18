@@ -1,0 +1,51 @@
+{
+    "name":  "nexora",
+    "version":  "1.0.0",
+    "description":  "Nexora Electron App",
+    "main":  "main/main.js",
+    "scripts":  {
+                    "dev":  "electron .",
+                    "start":  "electron .",
+                    "pack":  "electron-builder --dir",
+                    "build":  "electron-builder"
+                },
+    "devDependencies":  {
+                            "electron":  "^29.0.0",
+                            "electron-builder":  "^26.18.0"
+                        },
+    "dependencies":  {
+                         "adm-zip":  "^0.6.1",
+                         "better-sqlite3":  "^13.2.0",
+                         "sql.js":  "^1.17.0"
+                     },
+    "author":  "NEXORA",
+    "license":  "MIT",
+    "build":  {
+                  "directories":  {
+                                      "output":  "dist"
+                                  },
+                  "files":  [
+                                "main/**/*",
+                                "renderer/**/*",
+                                "services/**/*",
+                                "database/**/*",
+                                "utils/**/*",
+                                "config/**/*",
+                                "package.json"
+                            ],
+                  "productName":  "NEXORA",
+                  "win":  {
+                              "target":  [
+                                             "nsis"
+                                         ]
+                          },
+                  "asar":  false,
+                  "appId":  "com.nexora.app",
+                  "nsis":  {
+                               "oneClick":  false,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "allowToChangeInstallationDirectory":  true
+                           }
+              }
+}

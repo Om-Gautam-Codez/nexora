@@ -1,0 +1,33 @@
+﻿# Dependencies & build output
+node_modules/
+dist/
+build/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Runtime / local data (defensive - should be outside project anyway)
+*.sqlite
+*.sqlite3
+*.db
+storage/
+uploads/
+downloads/
+temp/
+archive/
+saved-credentials.json
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

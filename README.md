@@ -1,0 +1,3 @@
+# Nexora
+
+Electron application project.

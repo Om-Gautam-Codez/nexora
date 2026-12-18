@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "version": 2,
+    "createdAt": "2026-11-04T12:06:02.270Z",
+    "updatedAt": "2026-11-04T12:06:02.274Z"
+  },
+  "identity": {
+    "name": "nexora",
+    "path": "C:\\Users\\Admin\\Desktop\\OM GAUTAM\\AI DEVELOPMENT\\PROJECTS\\nexora",
+    "types": [
+      "Electron Desktop App",
+      "Node.js"
+    ],
+    "entryPoint": "main/main.js"
+  },
+  "rules": [],
+  "architecture": [
+    {
+      "id": "arch-1",
+      "content": "Dependencies: ",
+      "provenance": "FILE_DERIVED",
+      "status": "active",
+      "timestamp": "2026-11-04T12:06:02.271Z",
+      "fileRef": "package.json",
+      "fileHash": "49cfc90e05e8ec2127f75ba977577a4e"
+    }
+  ],
+  "implementation": [],
+  "issues": [],
+  "decisions": [],
+  "taskContinuity": []
+}

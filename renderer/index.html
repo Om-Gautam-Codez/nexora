@@ -1,0 +1,602 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/files.css" />
+  <link rel="stylesheet" href="css/search.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+  <link rel="stylesheet" href="css/archive.css" />
+  <link rel="stylesheet" href="css/apps.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">&#9672;</span>
+        <span>NEXORA</span>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" id="theme-toggle" class="icon-btn theme-btn" title="Toggle Light / Dark theme">
+          <span id="theme-icon">&#9728;</span>
+        </button>
+
+        <button type="button" id="notification-btn" class="icon-btn" title="Notifications">
+          <span>&#128276;</span>
+          <span class="btn-label">NOTIFICATION</span>
+        </button>
+
+        <div class="profile-wrapper">
+          <button type="button" id="profile-btn" class="icon-btn" title="Profile">
+            <span>&#128100;</span>
+            <span class="btn-label">PROFILE</span>
+          </button>
+
+          <div id="profile-dropdown" class="profile-dropdown">
+            <div class="profile-header">
+              <div id="profile-name" class="profile-name">User</div>
+              <div id="profile-email" class="profile-email"></div>
+            </div>
+            <button type="button" id="dropdown-logout" class="dropdown-item logout-option">
+              <span>&#128682;</span>
+              <span>LOGOUT</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="breadcrumb-strip" id="breadcrumb-strip"></div>
+
+    <main class="content-area">
+      <section id="view-home" class="view-panel active">
+        <div class="home-hero">
+          <div class="home-badge">Phase 8 - Apps, Videos, Audio &amp; Games</div>
+          <h1 class="home-title">Welcome to NEXORA</h1>
+          <p class="home-subtitle">
+            Upload. Organize. Discover. Download.<br />
+            Upload apps and games with metadata, explore Videos with &#9654; and Audio with &#127925;, and download with executable safety warnings.
+          </p>
+          <div class="home-note">
+            Your Home storefront will be built in a later phase.
+          </div>
+        </div>
+      </section>
+
+      <section id="view-search" class="view-panel">
+        <div id="search-portal" class="search-portal">
+          <div id="portal-toolbar" class="portal-toolbar" style="display: none;">
+            <input id="portal-search-input" class="portal-search-input" type="text" placeholder="Search here..." />
+            <select id="portal-sort-select" class="portal-sort-select">
+              <option value="name">Sort: Alphabetically</option>
+              <option value="time">Sort: Uploaded Time</option>
+            </select>
+          </div>
+          <div id="portal-content"></div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view-panel">
+        <div class="settings-layout">
+          <aside class="settings-sidebar" id="settings-sidebar">
+            <button type="button" class="settings-nav-btn active" data-settings-panel="profile">
+              <span>&#128100;</span><span>Your Profile Details</span>
+            </button>
+            <button type="button" class="settings-nav-btn" data-settings-panel="password">
+              <span>&#128274;</span><span>Password</span>
+            </button>
+            <button type="button" class="settings-nav-btn" data-settings-panel="downloads">
+              <span>&#11015;</span><span>Your Downloads</span>
+            </button>
+            <button type="button" class="settings-nav-btn" data-settings-panel="uploads">
+              <span>&#11014;</span><span>Your Uploads</span>
+            </button>
+            <button type="button" class="settings-nav-btn" data-settings-panel="purchases">
+              <span>&#128179;</span><span>Subscription / Purchases</span>
+            </button>
+            <button type="button" class="settings-nav-btn" data-settings-panel="archive">
+              <span>&#128451;</span><span>Archive</span>
+            </button>
+            <button type="button" class="settings-nav-btn" data-settings-panel="signout">
+              <span>&#128682;</span><span>Sign Out</span>
+            </button>
+          </aside>
+
+          <div class="settings-content">
+            <div id="settings-panel-profile" class="settings-panel active">
+              <div class="placeholder-card">
+                <div class="placeholder-title">Your Profile Details</div>
+                <p class="placeholder-text" style="margin-bottom: 18px;">
+                  Your account information stored locally for this user.
+                </p>
+                <div class="detail-list">
+                  <div class="detail-row">
+                    <span class="detail-label">Name</span>
+                    <span class="detail-value" id="profile-detail-name">-</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-label">Email ID</span>
+                    <span class="detail-value" id="profile-detail-email">-</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-label">Phone Number</span>
+                    <span class="detail-value" id="profile-detail-phone">-</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="settings-panel-password" class="settings-panel">
+              <div class="placeholder-card" style="margin-bottom: 18px;">
+                <div class="placeholder-title">Change Password</div>
+                <p class="placeholder-text" style="margin-bottom: 16px;">
+                  To set a new password, verify using your current password (enter it twice) OR your recovery phrase.
+                  Then choose a new password that meets the rules below.
+                </p>
+
+                <div class="pw-mode-row">
+                  <button type="button" class="pw-mode-btn active" data-pw-mode="old">Use Current Password</button>
+                  <button type="button" class="pw-mode-btn" data-pw-mode="phrase">Use Recovery Phrase</button>
+                </div>
+
+                <div id="pw-old-fields">
+                  <div class="settings-field">
+                    <label class="settings-label" for="pw-old-password">Current Password</label>
+                    <input id="pw-old-password" class="settings-input" type="password" placeholder="Enter current password" />
+                  </div>
+                  <div class="settings-field">
+                    <label class="settings-label" for="pw-old-confirm">Confirm Current Password</label>
+                    <input id="pw-old-confirm" class="settings-input" type="password" placeholder="Re-enter current password" />
+                  </div>
+                </div>
+
+                <div id="pw-phrase-fields" style="display: none;">
+                  <div class="settings-field">
+                    <label class="settings-label" for="pw-recovery-phrase">Recovery Phrase</label>
+                    <input id="pw-recovery-phrase" class="settings-input" type="text" placeholder="Enter your recovery phrase" />
+                  </div>
+                </div>
+
+                <div class="settings-field">
+                  <label class="settings-label" for="pw-new-password">New Password</label>
+                  <input id="pw-new-password" class="settings-input" type="password" placeholder="Create a strong new password" />
+                  <ul class="pw-rules" id="pw-new-rules">
+                    <li data-pw-rule="length"><span class="pw-rule-icon">&#10003;</span> Minimum 8 characters</li>
+                    <li data-pw-rule="upper"><span class="pw-rule-icon">&#10003;</span> At least 1 uppercase letter (A-Z)</li>
+                    <li data-pw-rule="lower"><span class="pw-rule-icon">&#10003;</span> At least 1 lowercase letter (a-z)</li>
+                    <li data-pw-rule="number"><span class="pw-rule-icon">&#10003;</span> At least 1 number (0-9)</li>
+                    <li data-pw-rule="special"><span class="pw-rule-icon">&#10003;</span> At least 1 special character (!@#$...)</li>
+                  </ul>
+                </div>
+
+                <div class="settings-field">
+                  <label class="settings-label" for="pw-confirm-new-password">Confirm New Password</label>
+                  <input id="pw-confirm-new-password" class="settings-input" type="password" placeholder="Re-enter new password" />
+                </div>
+
+                <div id="pw-error" class="settings-error"></div>
+                <div id="pw-success" class="settings-success"></div>
+
+                <button type="button" id="pw-submit" class="btn btn-primary">Update Password</button>
+              </div>
+
+              <div class="placeholder-card">
+                <div class="placeholder-title">Saved Passwords (Autofill)</div>
+                <p class="placeholder-text" style="margin-bottom: 14px;">
+                  Passwords saved for autofill on the Login screen. You can reveal or remove them here.
+                </p>
+                <div id="saved-credentials-list"></div>
+              </div>
+            </div>
+
+            <div id="settings-panel-downloads" class="settings-panel">
+              <div class="placeholder-card">
+                <div class="placeholder-title">Your Downloads</div>
+                <p class="placeholder-text" style="margin-bottom: 16px;">
+                  Downloads recorded for this account. Your history is private to your user.
+                </p>
+                <div class="file-lab-toolbar">
+                  <button type="button" id="downloads-refresh-btn" class="btn btn-secondary">&#10227; Refresh</button>
+                </div>
+                <div id="downloads-list"></div>
+              </div>
+            </div>
+
+            <div id="settings-panel-uploads" class="settings-panel">
+              <div class="placeholder-card">
+                <div class="placeholder-title">Your Uploads</div>
+                <p class="placeholder-text" style="margin-bottom: 18px;">
+                  Upload files, folders, ZIP folders, apps, or games. Your uploads appear below and are visible only to your account.
+                </p>
+                <div class="file-lab-toolbar">
+                  <button id="file-upload-btn" type="button" class="btn btn-primary">&#128196; Upload Files</button>
+                  <button id="folder-upload-btn" type="button" class="btn btn-primary">&#128193; Upload Folder</button>
+                  <button id="zip-upload-btn" type="button" class="btn btn-secondary">&#128230; Upload ZIP as Folder</button>
+                  <button id="app-upload-btn" type="button" class="btn btn-primary">&#128241; Upload App / Game</button>
+                  <button id="file-refresh-btn" type="button" class="btn btn-secondary">&#10227; Refresh</button>
+                  <span id="file-count-label" class="file-count-label">0 items</span>
+                </div>
+                <div id="file-lab-empty" class="file-lab-empty">
+                  No uploads yet. Use the upload buttons to get started.
+                </div>
+                <div id="file-lab-list" class="file-lab-list"></div>
+              </div>
+            </div>
+
+            <div id="settings-panel-purchases" class="settings-panel">
+              <div class="placeholder-card" style="margin-bottom: 18px;">
+                <div class="placeholder-title">Available Perks, Features &amp; Subscriptions</div>
+                <p class="placeholder-text" style="margin-bottom: 14px;">
+                  Perks and subscription options available on NEXORA.
+                </p>
+                <div id="perks-list" class="perk-list"></div>
+              </div>
+              <div class="placeholder-card">
+                <div class="placeholder-title">Purchase History</div>
+                <p class="placeholder-text" style="margin-bottom: 14px;">
+                  Everything you have purchased on this platform.
+                </p>
+                <div id="purchases-list"></div>
+              </div>
+            </div>
+
+            <div id="settings-panel-archive" class="settings-panel">
+              <div class="placeholder-card archive-status-card">
+                <div class="archive-header-row">
+                  <div>
+                    <div class="placeholder-title">Archive</div>
+                    <p class="placeholder-text" id="archive-status-text">Loading archive status...</p>
+                  </div>
+                  <div class="archive-password-actions">
+                    <button type="button" id="archive-set-password-btn" class="btn btn-primary">Set Archive Password</button>
+                    <button type="button" id="archive-change-password-btn" class="btn btn-secondary">Change Archive Password</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="placeholder-card">
+                <div class="archive-categories-bar" id="archive-categories-bar"></div>
+
+                <div class="archive-category-header">
+                  <div class="archive-category-title" id="archive-category-title">Files</div>
+                  <div class="archive-toolbar">
+                    <input id="archive-search-input" class="portal-search-input" type="text" placeholder="Search in this category..." />
+                    <select id="archive-sort-select" class="portal-sort-select">
+                      <option value="name">Sort: Alphabetically</option>
+                      <option value="time">Sort: Uploaded Time</option>
+                    </select>
+                    <button type="button" id="archive-upload-btn" class="btn btn-primary">+ Upload</button>
+                  </div>
+                </div>
+
+                <div id="archive-empty" class="archive-empty">No archived items in this category yet.</div>
+                <div id="archive-list" class="archive-list"></div>
+              </div>
+            </div>
+
+                        <div id="settings-panel-signout" class="settings-panel">
+              <div class="placeholder-card">
+                <div class="placeholder-title">Sign Out</div>
+                <p class="placeholder-text" style="margin-bottom: 16px;">
+                  Sign Out permanently deletes your account and all your uploaded content, archive data, downloads history, purchases and settings.
+                </p>
+                <div class="app-warning-box" style="margin-bottom: 18px;">
+                  Are You Sure You Want To Delete Your Account ?, It cant be Recover !
+                </div>
+                <button type="button" id="signout-open-btn" class="btn btn-danger">Sign Out (Delete Account)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <button type="button" id="nav-search" class="nav-btn">
+        <span>&#128269;</span>
+        <span class="nav-label">SEARCH</span>
+      </button>
+
+      <button type="button" id="nav-home" class="nav-btn active">
+        <span>&#127968;</span>
+        <span class="nav-label">HOME</span>
+      </button>
+
+      <button type="button" id="nav-settings" class="nav-btn">
+        <span>&#9881;</span>
+        <span class="nav-label">SETTINGS</span>
+      </button>
+    </footer>
+  </div>
+
+  <div id="search-menu" class="search-menu"></div>
+
+  <div id="logout-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Log Out</div>
+      <div class="modal-message">Do You Really Want To Logout Or Stay ?</div>
+      <div class="modal-actions">
+        <button type="button" id="logout-stay-btn" class="btn btn-secondary">STAY</button>
+        <button type="button" id="logout-confirm-btn" class="btn btn-danger">LOGOUT</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="archive-set-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Set Archive Password</div>
+      <div class="modal-message">
+        Set a password used to lock and unlock archived items. This is separate from your account password.
+      </div>
+
+      <div id="archive-set-error" class="archive-modal-error"></div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="archive-set-password">Archive Password</label>
+        <input id="archive-set-password" class="settings-input" type="password" placeholder="Create a strong archive password" />
+        <ul class="archive-pw-rules" id="archive-set-rules">
+          <li data-archive-rule="length"><span class="archive-pw-rule-icon">&#10003;</span> Minimum 8 characters</li>
+          <li data-archive-rule="upper"><span class="archive-pw-rule-icon">&#10003;</span> At least 1 uppercase letter (A-Z)</li>
+          <li data-archive-rule="lower"><span class="archive-pw-rule-icon">&#10003;</span> At least 1 lowercase letter (a-z)</li>
+          <li data-archive-rule="number"><span class="archive-pw-rule-icon">&#10003;</span> At least 1 number (0-9)</li>
+          <li data-archive-rule="special"><span class="archive-pw-rule-icon">&#10003;</span> At least 1 special character (!@#$...)</li>
+        </ul>
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="archive-set-confirm">Confirm Archive Password</label>
+        <input id="archive-set-confirm" class="settings-input" type="password" placeholder="Re-enter archive password" />
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="archive-set-recovery">Archive Recovery Phrase</label>
+        <input id="archive-set-recovery" class="settings-input" type="text" placeholder="e.g. my archive phrase 42" />
+        <div class="helper-text" style="font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.45;">
+          Used later to change the archive password if you forget it. Must be at least 2 words.
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="archive-set-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="archive-set-submit" class="btn btn-danger">Save Archive Password</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="archive-change-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Change Archive Password</div>
+      <div class="modal-message">
+        Verify using your current archive password (enter twice) OR your archive recovery phrase, then set a new archive password.
+      </div>
+
+      <div id="archive-change-error" class="archive-modal-error"></div>
+
+      <div class="pw-mode-row">
+        <button type="button" class="pw-mode-btn active" data-archive-pw-mode="old">Use Current Archive Password</button>
+        <button type="button" class="pw-mode-btn" data-archive-pw-mode="phrase">Use Archive Recovery Phrase</button>
+      </div>
+
+      <div id="archive-change-old-fields">
+        <div class="settings-field">
+          <label class="settings-label" for="archive-change-old-password">Current Archive Password</label>
+          <input id="archive-change-old-password" class="settings-input" type="password" placeholder="Enter current archive password" />
+        </div>
+        <div class="settings-field">
+          <label class="settings-label" for="archive-change-old-confirm">Confirm Current Archive Password</label>
+          <input id="archive-change-old-confirm" class="settings-input" type="password" placeholder="Re-enter current archive password" />
+        </div>
+      </div>
+
+      <div id="archive-change-phrase-fields" style="display: none;">
+        <div class="settings-field">
+          <label class="settings-label" for="archive-change-phrase">Archive Recovery Phrase</label>
+          <input id="archive-change-phrase" class="settings-input" type="text" placeholder="Enter your archive recovery phrase" />
+        </div>
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="archive-change-new-password">New Archive Password</label>
+        <input id="archive-change-new-password" class="settings-input" type="password" placeholder="Create a strong new archive password" />
+        <ul class="archive-pw-rules" id="archive-change-rules">
+          <li data-archive-change-rule="length"><span class="archive-pw-rule-icon">&#10003;</span> Minimum 8 characters</li>
+          <li data-archive-change-rule="upper"><span class="archive-pw-rule-icon">&#10003;</span> At least 1 uppercase letter (A-Z)</li>
+          <li data-archive-change-rule="lower"><span class="archive-pw-rule-icon">&#10003;</span> At least 1 lowercase letter (a-z)</li>
+          <li data-archive-change-rule="number"><span class="archive-pw-rule-icon">&#10003;</span> At least 1 number (0-9)</li>
+          <li data-archive-change-rule="special"><span class="archive-pw-rule-icon">&#10003;</span> At least 1 special character (!@#$...)</li>
+        </ul>
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="archive-change-confirm-new-password">Confirm New Archive Password</label>
+        <input id="archive-change-confirm-new-password" class="settings-input" type="password" placeholder="Re-enter new archive password" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="archive-change-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="archive-change-submit" class="btn btn-danger">Update Archive Password</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="archive-unlock-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Unlock Archived Item</div>
+      <div class="modal-message">
+        Enter archive password to unlock: <strong id="archive-unlock-item-name">-</strong>
+      </div>
+
+      <div id="archive-unlock-error" class="archive-modal-error"></div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="archive-unlock-password">Archive Password</label>
+        <input id="archive-unlock-password" class="settings-input" type="password" placeholder="Enter archive password" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="archive-unlock-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="archive-unlock-submit" class="btn btn-danger">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP / GAME UPLOAD MODAL -->
+  <div id="app-upload-modal" class="modal-overlay">
+    <div class="modal-box app-modal-wide">
+      <div class="modal-title">Upload App / Game</div>
+      <div class="modal-message">
+        Provide details for the application or game package, then choose file(s) or a folder.
+      </div>
+
+      <div id="app-upload-error" class="archive-modal-error"></div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="app-upload-category">Category</label>
+        <select id="app-upload-category" class="app-select">
+          <option value="Apps">Apps</option>
+          <option value="Games">Games</option>
+        </select>
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="app-upload-type">App / Game Type</label>
+        <select id="app-upload-type" class="app-select">
+          <option value="Installer">Installer (.exe / .msi)</option>
+          <option value="Portable">Portable (.exe)</option>
+          <option value="Folder-based">Folder-based</option>
+          <option value="Package">Package (.zip / .rar / .7z)</option>
+        </select>
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="app-upload-name">Display Name (optional)</label>
+        <input id="app-upload-name" class="settings-input" type="text" placeholder="Leave empty to use file/folder name" />
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="app-upload-version">Version</label>
+        <input id="app-upload-version" class="settings-input" type="text" placeholder="e.g. 1.0.0" />
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="app-upload-developer">Developer / Publisher</label>
+        <input id="app-upload-developer" class="settings-input" type="text" placeholder="e.g. NEXORA Studio" />
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="app-upload-description">Description</label>
+        <textarea id="app-upload-description" class="app-modal-textarea" placeholder="Short description"></textarea>
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="app-upload-os">Supported OS</label>
+        <input id="app-upload-os" class="settings-input" type="text" placeholder="e.g. Windows 10/11" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="app-upload-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="app-upload-submit" class="btn btn-danger">Choose &amp; Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP DETAILS MODAL -->
+  <div id="app-details-modal" class="modal-overlay">
+    <div class="modal-box app-modal-wide">
+      <div class="modal-title">App / Game Details</div>
+      <div id="app-details-error" class="archive-modal-error"></div>
+      <input type="hidden" id="app-details-item-id" />
+      <div class="app-details-meta" id="app-details-meta"></div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="app-details-name">Name</label>
+        <input id="app-details-name" class="settings-input" type="text" />
+      </div>
+      <div class="settings-field">
+        <label class="settings-label" for="app-details-version">Version</label>
+        <input id="app-details-version" class="settings-input" type="text" />
+      </div>
+      <div class="settings-field">
+        <label class="settings-label" for="app-details-developer">Developer / Publisher</label>
+        <input id="app-details-developer" class="settings-input" type="text" />
+      </div>
+      <div class="settings-field">
+        <label class="settings-label" for="app-details-description">Description</label>
+        <textarea id="app-details-description" class="app-modal-textarea"></textarea>
+      </div>
+      <div class="settings-field">
+        <label class="settings-label" for="app-details-os">Supported OS</label>
+        <input id="app-details-os" class="settings-input" type="text" />
+      </div>
+      <div class="settings-field">
+        <label class="settings-label" for="app-details-type">App Type</label>
+        <select id="app-details-type" class="app-select"></select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="app-details-close" class="btn btn-secondary">Close</button>
+        <button type="button" id="app-details-save" class="btn btn-secondary">Save Details</button>
+        <button type="button" id="app-details-download" class="btn btn-danger">Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXECUTABLE DOWNLOAD WARNING MODAL -->
+  <div id="app-download-warning-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Application / Game Download</div>
+      <div class="app-warning-box" id="app-download-warning-text">
+        NEXORA will NEVER run downloaded applications or games automatically.
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="app-warning-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="app-warning-folder-btn" class="btn btn-danger">Download as Folder</button>
+        <button type="button" id="app-warning-zip-btn" class="btn btn-danger">Download as ZIP</button>
+        <button type="button" id="app-warning-file-btn" class="btn btn-danger">Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD COMPLETE MODAL -->
+  <div id="download-complete-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Download Complete</div>
+      <div class="modal-message">The file/package was saved to:</div>
+      <div class="download-complete-path" id="download-complete-path">-</div>
+      <div class="modal-actions">
+        <button type="button" id="download-complete-close-btn" class="btn btn-secondary">Close</button>
+        <button type="button" id="download-complete-show-btn" class="btn btn-secondary">Show in Folder</button>
+        <button type="button" id="download-complete-open-btn" class="btn btn-danger">Run / Open File</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="signout-confirm-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Delete Account</div>
+      <div class="modal-message">Are You Sure You Want To Delete Your Account ?,<br/>It cant be Recover !</div>
+      <div class="modal-actions">
+        <button type="button" id="signout-cancel-btn" class="btn btn-secondary">Cancel Signout</button>
+        <button type="button" id="signout-confirm-btn" class="btn btn-danger">Confirm Signout</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/files.js"></script>
+  <script src="js/credentials.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/archive.js"></script>
+  <script src="js/apps.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
+
+
+

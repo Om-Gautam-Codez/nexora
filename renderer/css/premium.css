@@ -1,0 +1,51 @@
+﻿.premium-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-3), var(--accent-2));
+  color: #ffffff;
+  vertical-align: middle;
+}
+
+.row-btn.premium-btn {
+  color: #b45309;
+}
+
+.row-btn.premium-btn:hover {
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.subscription-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.subscription-status-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.subscription-status-text.premium-active {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.perk-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.perk-buy-btn {
+  padding: 8px 14px;
+  font-size: 12.5px;
+}
